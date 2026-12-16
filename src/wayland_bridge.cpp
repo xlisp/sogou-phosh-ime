@@ -19,10 +19,14 @@ namespace sogou_ime {
 
 namespace {
 
-uint32_t nowMs() {
+uint64_t nowMs64() {
     struct timespec ts{};
     clock_gettime(CLOCK_MONOTONIC, &ts);
-    return static_cast<uint32_t>(ts.tv_sec * 1000ULL + ts.tv_nsec / 1000000ULL);
+    return static_cast<uint64_t>(ts.tv_sec) * 1000ULL + static_cast<uint64_t>(ts.tv_nsec) / 1000000ULL;
+}
+
+uint32_t nowMs() {
+    return static_cast<uint32_t>(nowMs64());
 }
 
 const char* kOskDbusXml = R"XML(
@@ -125,6 +129,9 @@ WaylandBridge::~WaylandBridge() {
     }
     if (dbus_node_info_) {
         g_dbus_node_info_unref(dbus_node_info_);
+    }
+    if (haptic_conn_) {
+        g_object_unref(haptic_conn_);
     }
     if (im_) zwp_input_method_v2_destroy(im_);
     if (vk_) zwp_virtual_keyboard_v1_destroy(vk_);
@@ -369,6 +376,49 @@ void WaylandBridge::sendAsciiChar(char ch, uint32_t extra_mods) {
         uint32_t mods = extra_mods | (m.shift ? MOD_SHIFT : MOD_NONE);
         sendKey(m.keycode, mods);
     }
+}
+
+void WaylandBridge::triggerHaptic(HapticKind kind) {
+    uint64_t now = nowMs64();
+    if (now - last_haptic_ms_ < 15) {
+        return;
+    }
+    last_haptic_ms_ = now;
+
+    GDBusConnection* conn = dbus_conn_;
+    if (!conn) {
+        if (!haptic_conn_) {
+            haptic_conn_ = g_bus_get_sync(G_BUS_TYPE_SESSION, nullptr, nullptr);
+        }
+        conn = haptic_conn_;
+    }
+    if (!conn) return;
+
+    const char* event_name = (kind == HapticKind::KeyPress) ? "key-pressed" : "button-released";
+
+    GVariantBuilder hints;
+    g_variant_builder_init(&hints, G_VARIANT_TYPE("a{sv}"));
+    g_variant_builder_add(&hints, "{sv}", "important", g_variant_new_boolean(TRUE));
+
+    GVariant* params = g_variant_new("(ssa{sv}i)",
+                                     "sm.puri.OSK0",
+                                     event_name,
+                                     &hints,
+                                     -1);
+
+    g_dbus_connection_call(
+        conn,
+        "org.sigxcpu.Feedback",
+        "/org/sigxcpu/Feedback",
+        "org.sigxcpu.Feedback",
+        "TriggerFeedback",
+        params,
+        nullptr,
+        G_DBUS_CALL_FLAGS_NONE,
+        200,
+        nullptr,
+        nullptr,
+        nullptr);
 }
 
 void WaylandBridge::setupDbus() {

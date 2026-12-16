@@ -21,6 +21,11 @@ enum ModMask : uint32_t {
     MOD_ALT   = 1u << 3,
 };
 
+enum class HapticKind {
+    KeyPress,
+    KeyTick,
+};
+
 class WaylandBridge {
 public:
     using ActiveCallback = std::function<void(bool active)>;
@@ -45,6 +50,7 @@ public:
     void commitText(const std::string& utf8_text);
     void sendKey(uint32_t evdev_keycode, uint32_t mods = MOD_NONE);
     void sendAsciiChar(char ch, uint32_t extra_mods = MOD_NONE);
+    void triggerHaptic(HapticKind kind = HapticKind::KeyPress);
 
 private:
     // Wayland callbacks
@@ -95,7 +101,9 @@ private:
     guint dbus_owner_id_ = 0;
     guint dbus_reg_id_ = 0;
     GDBusConnection* dbus_conn_ = nullptr;
+    GDBusConnection* haptic_conn_ = nullptr;
     GDBusNodeInfo* dbus_node_info_ = nullptr;
+    uint64_t last_haptic_ms_ = 0;
 
     ActiveCallback on_im_active_;
     VisibleRequestCallback on_dbus_visible_;

@@ -5,6 +5,8 @@
 
 #include <gtk/gtk.h>
 
+#include <cstdint>
+#include <functional>
 #include <string>
 #include <vector>
 
@@ -48,18 +50,25 @@ private:
     void onSpacePressed();
     void onEnterPressed();
     void onBackspaceStep();
+    void onArrowKey(uint32_t evdev_keycode);
+    void onRawControlKey(uint32_t evdev_keycode, uint32_t fixed_mods = MOD_NONE);
     void onPunctPressed(const std::string& punct);
     void onCandidateSelected(size_t global_index);
     void onPredictionSelected(const std::string& word);
     void onClearPreedit();
     void switchLayer(KeyboardLayer layer);
     void toggleCnEn();
+    void toggleHaptic();
 
-    // Backspace long-press repeat helpers
-    void startBackspaceRepeat();
-    void stopBackspaceRepeat();
-    static gboolean onBackspaceInitialTimer(gpointer data);
-    static gboolean onBackspaceRepeatTimer(gpointer data);
+    // Haptic feedback helpers
+    bool isTwrpMode() const;
+    void updateThemeClass();
+    void vibrateKey(HapticKind kind = HapticKind::KeyPress);
+    void attachHaptic(GtkWidget* btn);
+
+    // Long-press repeat helpers (Backspace & Arrow keys)
+    void stopKeyRepeat();
+    static gboolean onKeyRepeatTimer(gpointer data);
 
     // Helper to create styled touch buttons
     GtkWidget* makeKeyButton(const std::string& label,
@@ -67,7 +76,17 @@ private:
                              GCallback callback,
                              gpointer user_data = nullptr,
                              bool expand = true);
-    GtkWidget* makeBackspaceButton();
+    GtkWidget* makeTwrpDualKey(char primary_ch,
+                               char secondary_ch,
+                               bool expand = true);
+    GtkWidget* makeRepeatKeyButton(const std::string& label,
+                                   const std::string& css_class,
+                                   std::function<void()> on_step,
+                                   bool expand = true);
+    GtkWidget* makeBackspaceButton(const std::string& css_class = "key-fn");
+    GtkWidget* makeArrowButton(const std::string& label,
+                               uint32_t evdev_keycode,
+                               bool expand = true);
 
     PinyinEngine& engine_;
     WaylandBridge& bridge_;
@@ -77,11 +96,13 @@ private:
     GtkWidget* preedit_row_ = nullptr;
     GtkWidget* preedit_label_ = nullptr;
     GtkWidget* clear_preedit_btn_ = nullptr;
+    GtkWidget* haptic_btn_ = nullptr;
     GtkWidget* cand_bar_ = nullptr;
     GtkWidget* key_area_ = nullptr;
 
     KeyboardLayer layer_ = KeyboardLayer::CN;
     bool cn_mode_ = true;
+    bool haptic_enabled_ = true;
     bool shift_once_ = false;
     bool caps_lock_ = false;
     bool ctrl_sticky_ = false;
@@ -92,10 +113,10 @@ private:
     bool visible_ = false;
     bool user_forced_hide_ = false;
 
-    guint bs_delay_timer_ = 0;
-    guint bs_repeat_timer_ = 0;
-    GtkGesture* bs_long_press_ = nullptr;
-    bool bs_long_pressed_ = false;
+    guint repeat_timer_ = 0;
+    GtkGesture* repeat_gesture_ = nullptr;
+    GtkWidget* repeat_btn_ = nullptr;
+    std::function<void()> repeat_action_;
 };
 
 } // namespace sogou_ime
