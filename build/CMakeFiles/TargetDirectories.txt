@@ -1,0 +1,8 @@
+/home/ubuntu/cppro/sogou-phosh-ime/build/CMakeFiles/sogou-phosh-ime.dir
+/home/ubuntu/cppro/sogou-phosh-ime/build/CMakeFiles/test_pinyin_scel.dir
+/home/ubuntu/cppro/sogou-phosh-ime/build/CMakeFiles/edit_cache.dir
+/home/ubuntu/cppro/sogou-phosh-ime/build/CMakeFiles/rebuild_cache.dir
+/home/ubuntu/cppro/sogou-phosh-ime/build/CMakeFiles/list_install_components.dir
+/home/ubuntu/cppro/sogou-phosh-ime/build/CMakeFiles/install.dir
+/home/ubuntu/cppro/sogou-phosh-ime/build/CMakeFiles/install/local.dir
+/home/ubuntu/cppro/sogou-phosh-ime/build/CMakeFiles/install/strip.dir

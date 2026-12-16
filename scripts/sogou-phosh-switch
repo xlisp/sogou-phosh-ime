@@ -1,0 +1,70 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+UNIT_DIR="$HOME/.config/systemd/user"
+UNIT_FILE="$UNIT_DIR/mobi.phosh.OSK.service"
+BIN_PATH="/usr/local/bin/sogou-phosh-ime"
+
+usage() {
+    echo "用法: $0 <sogou|stevia|toggle|status>"
+    echo "  sogou   切换到自研 C++ 搜狗拼音 Phosh 键盘"
+    echo "  stevia  切回 Ubuntu/Phosh 系统自带 Stevia 键盘"
+    echo "  toggle  在搜狗拼音键盘与系统 Stevia 键盘之间一键切换"
+    echo "  status  查看当前生效的 Phosh 键盘服务状态"
+}
+
+cmd="${1:-status}"
+
+if [[ "$cmd" == "toggle" ]]; then
+    if [[ -f "$UNIT_FILE" ]]; then
+        cmd="stevia"
+    else
+        cmd="sogou"
+    fi
+fi
+
+case "$cmd" in
+    sogou)
+        if [[ ! -x "$BIN_PATH" ]]; then
+            echo "错误: 未找到 $BIN_PATH，请先编译并安装。"
+            exit 1
+        fi
+        mkdir -p "$UNIT_DIR"
+        cat > "$UNIT_FILE" <<EOF
+[Unit]
+Description=Sogou-compatible C++ Chinese Pinyin OSK for Phosh
+CollectMode=inactive-or-failed
+After=gnome-session-initialized.target
+
+[Service]
+Slice=session.slice
+Type=dbus
+BusName=sm.puri.OSK0
+ExecStart=$BIN_PATH
+Restart=on-failure
+RestartSec=1
+TimeoutStopSec=5
+EOF
+        systemctl --user daemon-reload
+        systemctl --user restart mobi.phosh.OSK.service
+        echo "已切换到 C++ 搜狗拼音 Phosh 键盘 (sogou-phosh-ime)。"
+        ;;
+    stevia)
+        rm -f "$UNIT_FILE"
+        systemctl --user daemon-reload
+        systemctl --user restart mobi.phosh.OSK.service
+        echo "已恢复为系统自带 Phosh Stevia 键盘。"
+        ;;
+    status)
+        if [[ -f "$UNIT_FILE" ]]; then
+            echo "当前配置: C++ 搜狗拼音键盘 ($UNIT_FILE)"
+        else
+            echo "当前配置: 系统自带 Phosh Stevia 键盘"
+        fi
+        systemctl --user status mobi.phosh.OSK.service --no-pager -l || true
+        ;;
+    *)
+        usage
+        exit 1
+        ;;
+esac

@@ -1,0 +1,7 @@
+{
+	"InstallScripts" : 
+	[
+		"/home/ubuntu/cppro/sogou-phosh-ime/build/cmake_install.cmake"
+	],
+	"Parallel" : false
+}
