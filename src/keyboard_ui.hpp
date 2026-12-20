@@ -58,7 +58,6 @@ private:
     void onClearPreedit();
     void switchLayer(KeyboardLayer layer);
     void toggleCnEn();
-    void toggleHaptic();
 
     // Haptic feedback helpers
     bool isTwrpMode() const;
@@ -93,16 +92,11 @@ private:
 
     GtkWidget* window_ = nullptr;
     GtkWidget* root_box_ = nullptr;
-    GtkWidget* preedit_row_ = nullptr;
-    GtkWidget* preedit_label_ = nullptr;
-    GtkWidget* clear_preedit_btn_ = nullptr;
-    GtkWidget* haptic_btn_ = nullptr;
     GtkWidget* cand_bar_ = nullptr;
     GtkWidget* key_area_ = nullptr;
 
     KeyboardLayer layer_ = KeyboardLayer::CN;
     bool cn_mode_ = true;
-    bool haptic_enabled_ = true;
     bool shift_once_ = false;
     bool caps_lock_ = false;
     bool ctrl_sticky_ = false;

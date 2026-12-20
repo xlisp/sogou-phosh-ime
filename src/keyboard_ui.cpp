@@ -11,10 +11,9 @@ namespace sogou_ime {
 
 namespace {
 
-constexpr int kPreeditBarHeight = 28;
 constexpr int kCandBarHeight    = 44;
 constexpr int kKeyAreaHeight    = 216;
-constexpr int kTotalOskHeight   = kPreeditBarHeight + kCandBarHeight + kKeyAreaHeight;
+constexpr int kTotalOskHeight   = kCandBarHeight + kKeyAreaHeight;
 
 const char* kKeyboardCss = R"CSS(
 window.sogou-osk {
@@ -23,35 +22,11 @@ window.sogou-osk {
     font-family: "Noto Sans CJK SC", "WenQuanYi Micro Hei", sans-serif;
 }
 
-.preedit-strip {
-    background-color: #1e222a;
-    border-bottom: 1px solid #2b313d;
-    padding: 2px 6px;
-}
-
 .preedit-text {
     color: #5ea6ff;
-    font-size: 13px;
-    font-weight: 600;
-    padding: 0 4px;
-}
-
-button.preedit-clear {
-    background-image: none;
-    background-color: #262c37;
-    color: #cbd5e1;
-    border: none;
-    border-radius: 5px;
-    padding: 0 6px;
-    min-height: 22px;
-    min-width: 0;
     font-size: 12px;
-    box-shadow: none;
-}
-
-button.preedit-clear:disabled {
-    background-color: transparent;
-    color: transparent;
+    font-weight: 600;
+    padding: 0 3px;
 }
 
 .cand-strip {
@@ -309,15 +284,6 @@ window.sogou-osk.twrp-mode {
     background-color: #0f1217;
 }
 
-window.sogou-osk.twrp-mode .preedit-strip {
-    background-color: #141820;
-    border-bottom: 1px solid #222936;
-}
-
-window.sogou-osk.twrp-mode .preedit-text {
-    color: #38bdf8;
-}
-
 window.sogou-osk.twrp-mode .cand-strip {
     background-color: #13171e;
     border-bottom: 1px solid #222a36;
@@ -492,33 +458,6 @@ window.sogou-osk.twrp-mode button.key-arrow {
     padding: 0 1px;
     margin: 1px;
 }
-
-button.haptic-on {
-    background-image: none;
-    background-color: #1e3347;
-    color: #7dd3fc;
-    border: 1px solid #284c6b;
-    border-radius: 5px;
-    padding: 0 5px;
-    min-height: 22px;
-    min-width: 0;
-    font-size: 11px;
-    font-weight: 600;
-    box-shadow: none;
-}
-
-button.haptic-off {
-    background-image: none;
-    background-color: #262c37;
-    color: #7b8698;
-    border: none;
-    border-radius: 5px;
-    padding: 0 5px;
-    min-height: 22px;
-    min-width: 0;
-    font-size: 11px;
-    box-shadow: none;
-}
 )CSS";
 
 void clearContainer(GtkWidget* container) {
@@ -594,47 +533,7 @@ void KeyboardUI::buildUi() {
     gtk_widget_set_size_request(root_box_, -1, kTotalOskHeight);
     gtk_container_add(GTK_CONTAINER(window_), root_box_);
 
-    // Row 0a: Fixed-height Preedit / Status strip (always visible so height never shifts)
-    preedit_row_ = gtk_box_new(GTK_ORIENTATION_HORIZONTAL, 4);
-    gtk_widget_set_size_request(preedit_row_, -1, kPreeditBarHeight);
-    gtk_style_context_add_class(gtk_widget_get_style_context(preedit_row_), "preedit-strip");
-    preedit_label_ = gtk_label_new("搜狗拼音");
-    gtk_label_set_xalign(GTK_LABEL(preedit_label_), 0.0f);
-    gtk_label_set_ellipsize(GTK_LABEL(preedit_label_), PANGO_ELLIPSIZE_START);
-    gtk_style_context_add_class(gtk_widget_get_style_context(preedit_label_), "preedit-text");
-    gtk_box_pack_start(GTK_BOX(preedit_row_), preedit_label_, TRUE, TRUE, 2);
-
-    clear_preedit_btn_ = gtk_button_new_with_label("清空");
-    gtk_widget_set_can_focus(clear_preedit_btn_, FALSE);
-    gtk_style_context_add_class(gtk_widget_get_style_context(clear_preedit_btn_), "preedit-clear");
-    attachHaptic(clear_preedit_btn_);
-    g_signal_connect_swapped(clear_preedit_btn_, "clicked",
-                             G_CALLBACK(+[](KeyboardUI* self) { self->onClearPreedit(); }), this);
-
-    haptic_btn_ = gtk_button_new_with_label("振:开");
-    gtk_widget_set_can_focus(haptic_btn_, FALSE);
-    gtk_style_context_add_class(gtk_widget_get_style_context(haptic_btn_), "haptic-on");
-    g_signal_connect_swapped(haptic_btn_, "clicked",
-                             G_CALLBACK(+[](KeyboardUI* self) { self->toggleHaptic(); }), this);
-
-    GtkWidget* switch_sys_btn = gtk_button_new_with_label("⇄系统键盘");
-    gtk_widget_set_can_focus(switch_sys_btn, FALSE);
-    gtk_style_context_add_class(gtk_widget_get_style_context(switch_sys_btn), "preedit-clear");
-    attachHaptic(switch_sys_btn);
-    g_signal_connect(switch_sys_btn, "clicked",
-                     G_CALLBACK(+[](GtkButton*, gpointer data) {
-                         auto* self = static_cast<KeyboardUI*>(data);
-                         self->hideKeyboard();
-                         g_spawn_command_line_async("/usr/local/bin/sogou-phosh-switch stevia", nullptr);
-                     }),
-                     this);
-
-    gtk_box_pack_end(GTK_BOX(preedit_row_), switch_sys_btn, FALSE, FALSE, 2);
-    gtk_box_pack_end(GTK_BOX(preedit_row_), haptic_btn_, FALSE, FALSE, 2);
-    gtk_box_pack_end(GTK_BOX(preedit_row_), clear_preedit_btn_, FALSE, FALSE, 2);
-    gtk_box_pack_start(GTK_BOX(root_box_), preedit_row_, FALSE, FALSE, 0);
-
-    // Row 0b: Fixed-height Candidate / Quick toolbar strip
+    // Row 0: Fixed-height Candidate / Quick toolbar strip
     cand_bar_ = gtk_box_new(GTK_ORIENTATION_HORIZONTAL, 2);
     gtk_widget_set_size_request(cand_bar_, -1, kCandBarHeight);
     gtk_style_context_add_class(gtk_widget_get_style_context(cand_bar_), "cand-strip");
@@ -714,9 +613,7 @@ void KeyboardUI::updateThemeClass() {
 }
 
 void KeyboardUI::vibrateKey(HapticKind kind) {
-    if (haptic_enabled_) {
-        bridge_.triggerHaptic(kind);
-    }
+    bridge_.triggerHaptic(kind);
 }
 
 void KeyboardUI::attachHaptic(GtkWidget* btn) {
@@ -729,23 +626,6 @@ void KeyboardUI::attachHaptic(GtkWidget* btn) {
                          }
                      }),
                      this);
-}
-
-void KeyboardUI::toggleHaptic() {
-    haptic_enabled_ = !haptic_enabled_;
-    if (haptic_btn_) {
-        GtkStyleContext* ctx = gtk_widget_get_style_context(haptic_btn_);
-        if (haptic_enabled_) {
-            gtk_button_set_label(GTK_BUTTON(haptic_btn_), "振:开");
-            gtk_style_context_remove_class(ctx, "haptic-off");
-            gtk_style_context_add_class(ctx, "haptic-on");
-            vibrateKey(HapticKind::KeyPress);
-        } else {
-            gtk_button_set_label(GTK_BUTTON(haptic_btn_), "振:关");
-            gtk_style_context_remove_class(ctx, "haptic-on");
-            gtk_style_context_add_class(ctx, "haptic-off");
-        }
-    }
 }
 
 GtkWidget* KeyboardUI::makeKeyButton(const std::string& label,
@@ -926,10 +806,13 @@ void KeyboardUI::rebuildTopBar() {
 
     if (engine_.hasPreedit()) {
         std::string pre = engine_.displayPreedit();
-        gtk_label_set_text(GTK_LABEL(preedit_label_), pre.c_str());
-        gtk_widget_set_sensitive(clear_preedit_btn_, TRUE);
-        gtk_button_set_label(GTK_BUTTON(clear_preedit_btn_), "清空");
         bridge_.setPreedit(pre);
+
+        GtkWidget* pre_lbl = gtk_label_new(pre.c_str());
+        gtk_label_set_ellipsize(GTK_LABEL(pre_lbl), PANGO_ELLIPSIZE_START);
+        gtk_label_set_max_width_chars(GTK_LABEL(pre_lbl), 8);
+        gtk_style_context_add_class(gtk_widget_get_style_context(pre_lbl), "preedit-text");
+        gtk_box_pack_start(GTK_BOX(cand_bar_), pre_lbl, FALSE, FALSE, 1);
 
         const auto& cands = engine_.candidates();
         constexpr size_t kPerPage = 12;
@@ -992,6 +875,14 @@ void KeyboardUI::rebuildTopBar() {
                                             this, false);
             gtk_box_pack_start(GTK_BOX(cand_bar_), next, FALSE, FALSE, 1);
         }
+        // Clear preedit
+        GtkWidget* clr = makeKeyButton("×", "cand-nav",
+                                       G_CALLBACK(+[](GtkButton*, gpointer data) {
+                                           static_cast<KeyboardUI*>(data)->onClearPreedit();
+                                       }),
+                                       this, false);
+        gtk_box_pack_end(GTK_BOX(cand_bar_), clr, FALSE, FALSE, 1);
+
         // Expand grid toggle
         GtkWidget* exp = makeKeyButton(expanded_cands_ ? "⌃" : "⌄", "cand-nav",
                                        G_CALLBACK(+[](GtkButton*, gpointer data) {
@@ -1004,27 +895,6 @@ void KeyboardUI::rebuildTopBar() {
                                        this, false);
         gtk_box_pack_end(GTK_BOX(cand_bar_), exp, FALSE, FALSE, 1);
     } else {
-        std::string mode_text = "搜狗拼音";
-        if (layer_ == KeyboardLayer::EN) {
-            mode_text = "English · TWRP";
-            if (ctrl_sticky_) mode_text += " [CTRL]";
-            if (alt_sticky_) mode_text += " [ALT]";
-            if (caps_lock_) mode_text += " [CAPS]";
-            else if (shift_once_) mode_text += " [SHIFT]";
-        } else if (layer_ == KeyboardLayer::SYM_CN) {
-            mode_text = "中文符号";
-        } else if (layer_ == KeyboardLayer::SYM_EN) {
-            mode_text = "符号 · TWRP";
-            if (ctrl_sticky_) mode_text += " [CTRL]";
-            if (alt_sticky_) mode_text += " [ALT]";
-        } else if (layer_ == KeyboardLayer::TERM) {
-            mode_text = "终端快捷键";
-            if (ctrl_sticky_) mode_text += " [CTRL]";
-            if (alt_sticky_) mode_text += " [ALT]";
-        }
-        gtk_label_set_text(GTK_LABEL(preedit_label_), mode_text.c_str());
-        gtk_widget_set_sensitive(clear_preedit_btn_, FALSE);
-        gtk_button_set_label(GTK_BUTTON(clear_preedit_btn_), " ");
         bridge_.clearPreedit();
 
         const auto& preds = engine_.predictions();
