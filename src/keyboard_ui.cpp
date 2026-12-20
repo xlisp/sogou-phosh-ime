@@ -42,9 +42,9 @@ button.preedit-clear {
     color: #cbd5e1;
     border: none;
     border-radius: 5px;
-    padding: 0 8px;
+    padding: 0 6px;
     min-height: 22px;
-    min-width: 36px;
+    min-width: 0;
     font-size: 12px;
     box-shadow: none;
 }
@@ -57,7 +57,7 @@ button.preedit-clear:disabled {
 .cand-strip {
     background-color: #1b1f27;
     border-bottom: 1px solid #2b313d;
-    padding: 3px 4px;
+    padding: 3px 3px;
     min-height: 36px;
 }
 
@@ -67,9 +67,9 @@ button.cand-btn {
     color: #eef2f8;
     border: none;
     border-radius: 6px;
-    padding: 2px 8px;
+    padding: 2px 6px;
     min-height: 32px;
-    min-width: 34px;
+    min-width: 24px;
     font-size: 16px;
     font-weight: 500;
     box-shadow: none;
@@ -85,16 +85,37 @@ button.cand-first {
     font-weight: 700;
 }
 
+button.util-btn {
+    background-image: none;
+    background-color: transparent;
+    color: #eef2f8;
+    border: none;
+    border-radius: 6px;
+    padding: 0 2px;
+    margin: 1px;
+    min-height: 32px;
+    min-width: 0;
+    font-size: 15px;
+    font-weight: 500;
+    box-shadow: none;
+}
+
+button.util-btn:active {
+    background-color: #2f5fb8;
+    color: #ffffff;
+}
+
 button.cand-nav {
     background-image: none;
     background-color: #262c37;
     color: #cbd5e1;
     border: none;
     border-radius: 6px;
-    padding: 2px 7px;
+    padding: 2px 4px;
+    margin: 1px;
     min-height: 30px;
-    min-width: 28px;
-    font-size: 13px;
+    min-width: 0;
+    font-size: 12px;
     box-shadow: none;
 }
 
@@ -103,7 +124,7 @@ button.cand-nav:active {
 }
 
 .key-area {
-    padding: 5px 3px 7px 3px;
+    padding: 5px 2px 7px 2px;
     background-color: #16181d;
 }
 
@@ -114,9 +135,9 @@ button.key-char {
     border: none;
     border-radius: 7px;
     min-height: 44px;
-    min-width: 24px;
-    padding: 0 2px;
-    margin: 2px;
+    min-width: 0;
+    padding: 0 1px;
+    margin: 2px 1px;
     font-size: 18px;
     font-weight: 500;
     box-shadow: 0 1px 0 rgba(0, 0, 0, 0.45);
@@ -134,10 +155,10 @@ button.key-fn {
     border: none;
     border-radius: 7px;
     min-height: 44px;
-    min-width: 32px;
-    padding: 0 4px;
-    margin: 2px;
-    font-size: 14px;
+    min-width: 0;
+    padding: 0 2px;
+    margin: 2px 1px;
+    font-size: 13px;
     font-weight: 600;
     box-shadow: 0 1px 0 rgba(0, 0, 0, 0.45);
 }
@@ -153,10 +174,44 @@ button.key-fn-active {
     border: none;
     border-radius: 7px;
     min-height: 44px;
-    min-width: 32px;
-    padding: 0 4px;
-    margin: 2px;
-    font-size: 14px;
+    min-width: 0;
+    padding: 0 2px;
+    margin: 2px 1px;
+    font-size: 13px;
+    font-weight: 700;
+    box-shadow: 0 1px 0 rgba(0, 0, 0, 0.45);
+}
+
+button.term-fn {
+    background-image: none;
+    background-color: #212630;
+    color: #d6dde8;
+    border: none;
+    border-radius: 7px;
+    min-height: 44px;
+    min-width: 0;
+    padding: 0 1px;
+    margin: 2px 1px;
+    font-size: 12px;
+    font-weight: 600;
+    box-shadow: 0 1px 0 rgba(0, 0, 0, 0.45);
+}
+
+button.term-fn:active {
+    background-color: #3a4354;
+}
+
+button.term-fn-active {
+    background-image: none;
+    background-color: #2e65d1;
+    color: #ffffff;
+    border: none;
+    border-radius: 7px;
+    min-height: 44px;
+    min-width: 0;
+    padding: 0 1px;
+    margin: 2px 1px;
+    font-size: 12px;
     font-weight: 700;
     box-shadow: 0 1px 0 rgba(0, 0, 0, 0.45);
 }
@@ -168,8 +223,9 @@ button.key-space {
     border: none;
     border-radius: 7px;
     min-height: 44px;
-    padding: 0 6px;
-    margin: 2px;
+    min-width: 0;
+    padding: 0 4px;
+    margin: 2px 1px;
     font-size: 14px;
     font-weight: 500;
     box-shadow: 0 1px 0 rgba(0, 0, 0, 0.45);
@@ -187,9 +243,9 @@ button.key-enter {
     border: none;
     border-radius: 7px;
     min-height: 44px;
-    min-width: 48px;
-    padding: 0 6px;
-    margin: 2px;
+    min-width: 0;
+    padding: 0 4px;
+    margin: 2px 1px;
     font-size: 15px;
     font-weight: 700;
     box-shadow: 0 1px 0 rgba(0, 0, 0, 0.45);
@@ -206,9 +262,10 @@ button.cand-grid-btn {
     border: none;
     border-radius: 7px;
     min-height: 42px;
-    padding: 2px 4px;
-    margin: 2px;
-    font-size: 16px;
+    min-width: 0;
+    padding: 2px 3px;
+    margin: 2px 1px;
+    font-size: 15px;
     box-shadow: none;
 }
 
@@ -224,10 +281,10 @@ button.key-arrow {
     border: 1px solid #2d3c52;
     border-radius: 5px;
     min-height: 32px;
-    min-width: 28px;
-    padding: 0 3px;
-    margin: 1px 2px;
-    font-size: 15px;
+    min-width: 0;
+    padding: 0 1px;
+    margin: 1px;
+    font-size: 14px;
     font-weight: 700;
     box-shadow: none;
 }
@@ -240,9 +297,11 @@ button.key-arrow:active {
 
 .key-area button.key-arrow {
     min-height: 44px;
-    margin: 2px;
+    min-width: 0;
+    padding: 0 1px;
+    margin: 2px 1px;
     border-radius: 7px;
-    font-size: 17px;
+    font-size: 16px;
 }
 
 /* ===== TWRP-inspired English Keyboard Theme ===== */
@@ -277,9 +336,9 @@ button.twrp-key {
     border: 1px solid #2e3645;
     border-radius: 4px;
     min-height: 44px;
-    min-width: 24px;
+    min-width: 0;
     padding: 0;
-    margin: 2px;
+    margin: 2px 1px;
     font-size: 18px;
     font-weight: 500;
     box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
@@ -303,7 +362,7 @@ label.twrp-hint {
     font-weight: 600;
     color: #7d90aa;
     margin-top: 1px;
-    margin-right: 3px;
+    margin-right: 2px;
 }
 
 button.twrp-key:active label.twrp-main {
@@ -321,10 +380,10 @@ button.twrp-fn {
     border: 1px solid #272f3d;
     border-radius: 4px;
     min-height: 44px;
-    min-width: 30px;
-    padding: 0 4px;
-    margin: 2px;
-    font-size: 13px;
+    min-width: 0;
+    padding: 0 1px;
+    margin: 2px 1px;
+    font-size: 12px;
     font-weight: 600;
     box-shadow: none;
 }
@@ -342,10 +401,10 @@ button.twrp-fn-active {
     border: 1px solid #38bdf8;
     border-radius: 4px;
     min-height: 44px;
-    min-width: 30px;
-    padding: 0 4px;
-    margin: 2px;
-    font-size: 13px;
+    min-width: 0;
+    padding: 0 1px;
+    margin: 2px 1px;
+    font-size: 12px;
     font-weight: 700;
     box-shadow: none;
 }
@@ -357,11 +416,12 @@ button.twrp-space {
     border: 1px solid #2e3645;
     border-radius: 4px;
     min-height: 44px;
-    padding: 0 6px;
-    margin: 2px;
-    font-size: 13px;
+    min-width: 0;
+    padding: 0 2px;
+    margin: 2px 1px;
+    font-size: 12px;
     font-weight: 600;
-    letter-spacing: 1px;
+    letter-spacing: 0.5px;
     box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
 }
 
@@ -378,9 +438,9 @@ button.twrp-enter {
     border: 1px solid #1ca8e3;
     border-radius: 4px;
     min-height: 44px;
-    min-width: 48px;
-    padding: 0 6px;
-    margin: 2px;
+    min-width: 0;
+    padding: 0 4px;
+    margin: 2px 1px;
     font-size: 16px;
     font-weight: 700;
     box-shadow: none;
@@ -398,9 +458,9 @@ button.twrp-bar-btn {
     border: 1px solid #2a3342;
     border-radius: 4px;
     min-height: 32px;
-    min-width: 24px;
-    padding: 0 2px;
-    margin: 1px 1px;
+    min-width: 0;
+    padding: 0 1px;
+    margin: 1px;
     font-size: 11px;
     font-weight: 600;
     box-shadow: none;
@@ -419,18 +479,18 @@ button.twrp-bar-active {
     border: 1px solid #38bdf8;
     border-radius: 4px;
     min-height: 32px;
-    min-width: 24px;
-    padding: 0 2px;
-    margin: 1px 1px;
+    min-width: 0;
+    padding: 0 1px;
+    margin: 1px;
     font-size: 11px;
     font-weight: 700;
     box-shadow: none;
 }
 
 window.sogou-osk.twrp-mode button.key-arrow {
-    min-width: 24px;
-    padding: 0 2px;
-    margin: 1px 1px;
+    min-width: 0;
+    padding: 0 1px;
+    margin: 1px;
 }
 
 button.haptic-on {
@@ -439,9 +499,9 @@ button.haptic-on {
     color: #7dd3fc;
     border: 1px solid #284c6b;
     border-radius: 5px;
-    padding: 0 6px;
+    padding: 0 5px;
     min-height: 22px;
-    min-width: 42px;
+    min-width: 0;
     font-size: 11px;
     font-weight: 600;
     box-shadow: none;
@@ -453,9 +513,9 @@ button.haptic-off {
     color: #7b8698;
     border: none;
     border-radius: 5px;
-    padding: 0 6px;
+    padding: 0 5px;
     min-height: 22px;
-    min-width: 42px;
+    min-width: 0;
     font-size: 11px;
     box-shadow: none;
 }
@@ -467,6 +527,18 @@ void clearContainer(GtkWidget* container) {
         gtk_widget_destroy(GTK_WIDGET(iter->data));
     }
     g_list_free(children);
+}
+
+GtkWidget* makeGridRow() {
+    GtkWidget* grid = gtk_grid_new();
+    gtk_grid_set_column_homogeneous(GTK_GRID(grid), TRUE);
+    gtk_widget_set_hexpand(grid, TRUE);
+    return grid;
+}
+
+void attachGridCell(GtkWidget* grid, GtkWidget* child, int col, int span) {
+    gtk_widget_set_hexpand(child, TRUE);
+    gtk_grid_attach(GTK_GRID(grid), child, col, 0, span, 1);
 }
 
 } // namespace
@@ -499,9 +571,10 @@ void KeyboardUI::buildUi() {
     gtk_widget_set_name(window_, "sogou-phosh-osk");
     gtk_style_context_add_class(gtk_widget_get_style_context(window_), "sogou-osk");
     gtk_window_set_decorated(GTK_WINDOW(window_), FALSE);
-    gtk_window_set_resizable(GTK_WINDOW(window_), FALSE);
+    gtk_window_set_resizable(GTK_WINDOW(window_), TRUE);
     gtk_window_set_accept_focus(GTK_WINDOW(window_), FALSE);
     gtk_window_set_focus_on_map(GTK_WINDOW(window_), FALSE);
+    gtk_window_set_default_size(GTK_WINDOW(window_), 1, kTotalOskHeight);
     gtk_widget_set_size_request(window_, -1, kTotalOskHeight);
 
     // Configure Wayland wlr-layer-shell for Phosh with FIXED exclusive zone
@@ -517,6 +590,7 @@ void KeyboardUI::buildUi() {
     gtk_layer_set_exclusive_zone(GTK_WINDOW(window_), kTotalOskHeight);
 
     root_box_ = gtk_box_new(GTK_ORIENTATION_VERTICAL, 0);
+    gtk_widget_set_hexpand(root_box_, TRUE);
     gtk_widget_set_size_request(root_box_, -1, kTotalOskHeight);
     gtk_container_add(GTK_CONTAINER(window_), root_box_);
 
@@ -869,7 +943,7 @@ void KeyboardUI::rebuildTopBar() {
         gtk_scrolled_window_set_policy(GTK_SCROLLED_WINDOW(scrolled),
                                        GTK_POLICY_EXTERNAL, GTK_POLICY_NEVER);
         gtk_scrolled_window_set_propagate_natural_width(GTK_SCROLLED_WINDOW(scrolled), FALSE);
-        gtk_scrolled_window_set_min_content_width(GTK_SCROLLED_WINDOW(scrolled), 120);
+        gtk_scrolled_window_set_min_content_width(GTK_SCROLLED_WINDOW(scrolled), 60);
         gtk_widget_set_hexpand(scrolled, TRUE);
 
         GtkWidget* cbox = gtk_box_new(GTK_ORIENTATION_HORIZONTAL, 2);
@@ -959,7 +1033,7 @@ void KeyboardUI::rebuildTopBar() {
             gtk_scrolled_window_set_policy(GTK_SCROLLED_WINDOW(scrolled),
                                            GTK_POLICY_EXTERNAL, GTK_POLICY_NEVER);
             gtk_scrolled_window_set_propagate_natural_width(GTK_SCROLLED_WINDOW(scrolled), FALSE);
-            gtk_scrolled_window_set_min_content_width(GTK_SCROLLED_WINDOW(scrolled), 120);
+            gtk_scrolled_window_set_min_content_width(GTK_SCROLLED_WINDOW(scrolled), 60);
             gtk_widget_set_hexpand(scrolled, TRUE);
 
             GtkWidget* pbox = gtk_box_new(GTK_ORIENTATION_HORIZONTAL, 2);
@@ -993,8 +1067,7 @@ void KeyboardUI::rebuildTopBar() {
         } else if (isTwrpMode()) {
             // TWRP English / Symbol top bar (Vim & Emacs ready):
             // Esc | Tab | Ctrl | Alt | ← | → | ↑ | ↓ | 终端 | ⌄
-            GtkWidget* bar_box = gtk_box_new(GTK_ORIENTATION_HORIZONTAL, 0);
-            gtk_box_set_homogeneous(GTK_BOX(bar_box), TRUE);
+            GtkWidget* bar_grid = makeGridRow();
 
             GtkWidget* esc_btn = makeKeyButton(
                 "Esc", "twrp-bar-btn",
@@ -1043,24 +1116,25 @@ void KeyboardUI::rebuildTopBar() {
                 }),
                 this, true);
 
-            gtk_box_pack_start(GTK_BOX(bar_box), esc_btn, TRUE, TRUE, 0);
-            gtk_box_pack_start(GTK_BOX(bar_box), tab_btn, TRUE, TRUE, 0);
-            gtk_box_pack_start(GTK_BOX(bar_box), ctrl_btn, TRUE, TRUE, 0);
-            gtk_box_pack_start(GTK_BOX(bar_box), alt_btn, TRUE, TRUE, 0);
-            gtk_box_pack_start(GTK_BOX(bar_box), left_btn, TRUE, TRUE, 0);
-            gtk_box_pack_start(GTK_BOX(bar_box), right_btn, TRUE, TRUE, 0);
-            gtk_box_pack_start(GTK_BOX(bar_box), up_btn, TRUE, TRUE, 0);
-            gtk_box_pack_start(GTK_BOX(bar_box), down_btn, TRUE, TRUE, 0);
-            gtk_box_pack_start(GTK_BOX(bar_box), term_btn, TRUE, TRUE, 0);
-            gtk_box_pack_start(GTK_BOX(bar_box), hide_btn, TRUE, TRUE, 0);
-            gtk_box_pack_start(GTK_BOX(cand_bar_), bar_box, TRUE, TRUE, 0);
+            attachGridCell(bar_grid, esc_btn,   0, 2);
+            attachGridCell(bar_grid, tab_btn,   2, 2);
+            attachGridCell(bar_grid, ctrl_btn,  4, 2);
+            attachGridCell(bar_grid, alt_btn,   6, 2);
+            attachGridCell(bar_grid, left_btn,  8, 2);
+            attachGridCell(bar_grid, right_btn, 10, 2);
+            attachGridCell(bar_grid, up_btn,    12, 2);
+            attachGridCell(bar_grid, down_btn,  14, 2);
+            attachGridCell(bar_grid, term_btn,  16, 3);
+            attachGridCell(bar_grid, hide_btn,  19, 2);
+            gtk_box_pack_start(GTK_BOX(cand_bar_), bar_grid, TRUE, TRUE, 0);
         } else if (layer_ == KeyboardLayer::TERM) {
             // Terminal mode top bar: quick Vim/shell symbols + 键盘 + ⌄
+            GtkWidget* bar_grid = makeGridRow();
             const char* quick_term[] = {":", ";", "/", "-", ",", "."};
             for (int i = 0; i < 6; ++i) {
                 GtkWidget* b = gtk_button_new_with_label(quick_term[i]);
                 gtk_widget_set_can_focus(b, FALSE);
-                gtk_style_context_add_class(gtk_widget_get_style_context(b), "cand-btn");
+                gtk_style_context_add_class(gtk_widget_get_style_context(b), "util-btn");
                 attachHaptic(b);
                 g_object_set_data(G_OBJECT(b), "ch", GINT_TO_POINTER(static_cast<int>(quick_term[i][0])));
                 g_signal_connect(b, "clicked",
@@ -1071,7 +1145,7 @@ void KeyboardUI::rebuildTopBar() {
                                      self->onEnglishLetter(c);
                                  }),
                                  this);
-                gtk_box_pack_start(GTK_BOX(cand_bar_), b, TRUE, TRUE, 0);
+                attachGridCell(bar_grid, b, i * 2, 2);
             }
 
             GtkWidget* back_btn = makeKeyButton(
@@ -1080,23 +1154,25 @@ void KeyboardUI::rebuildTopBar() {
                     auto* self = static_cast<KeyboardUI*>(data);
                     self->switchLayer(self->cn_mode_ ? KeyboardLayer::CN : KeyboardLayer::EN);
                 }),
-                this, false);
-            gtk_box_pack_end(GTK_BOX(cand_bar_), back_btn, FALSE, FALSE, 1);
+                this, true);
+            attachGridCell(bar_grid, back_btn, 12, 4);
 
             GtkWidget* hide_btn = makeKeyButton("⌄", "cand-nav",
                                                 G_CALLBACK(+[](GtkButton*, gpointer data) {
                                                     auto* self = static_cast<KeyboardUI*>(data);
                                                     self->onDbusSetVisible(false);
                                                 }),
-                                                this, false);
-            gtk_box_pack_end(GTK_BOX(cand_bar_), hide_btn, FALSE, FALSE, 1);
+                                                this, true);
+            attachGridCell(bar_grid, hide_btn, 16, 2);
+            gtk_box_pack_start(GTK_BOX(cand_bar_), bar_grid, TRUE, TRUE, 0);
         } else {
             // Chinese idle utility bar: ？ ！ 、 ： + ← → ↑ ↓ + 终端 + ⌄
+            GtkWidget* bar_grid = makeGridRow();
             const char* quick_puncts[] = {"？", "！", "、", "："};
             for (int i = 0; i < 4; ++i) {
                 GtkWidget* b = gtk_button_new_with_label(quick_puncts[i]);
                 gtk_widget_set_can_focus(b, FALSE);
-                gtk_style_context_add_class(gtk_widget_get_style_context(b), "cand-btn");
+                gtk_style_context_add_class(gtk_widget_get_style_context(b), "util-btn");
                 attachHaptic(b);
                 g_object_set_data_full(G_OBJECT(b), "punct", g_strdup(quick_puncts[i]), g_free);
                 g_signal_connect(b, "clicked",
@@ -1107,29 +1183,30 @@ void KeyboardUI::rebuildTopBar() {
                                      if (p) self->onPunctPressed(p);
                                  }),
                                  this);
-                gtk_box_pack_start(GTK_BOX(cand_bar_), b, TRUE, TRUE, 0);
+                attachGridCell(bar_grid, b, i * 2, 2);
             }
 
-            gtk_box_pack_start(GTK_BOX(cand_bar_), makeArrowButton("←", KEY_LEFT, true), TRUE, TRUE, 0);
-            gtk_box_pack_start(GTK_BOX(cand_bar_), makeArrowButton("→", KEY_RIGHT, true), TRUE, TRUE, 0);
-            gtk_box_pack_start(GTK_BOX(cand_bar_), makeArrowButton("↑", KEY_UP, true), TRUE, TRUE, 0);
-            gtk_box_pack_start(GTK_BOX(cand_bar_), makeArrowButton("↓", KEY_DOWN, true), TRUE, TRUE, 0);
+            attachGridCell(bar_grid, makeArrowButton("←", KEY_LEFT, true),  8, 2);
+            attachGridCell(bar_grid, makeArrowButton("→", KEY_RIGHT, true), 10, 2);
+            attachGridCell(bar_grid, makeArrowButton("↑", KEY_UP, true),    12, 2);
+            attachGridCell(bar_grid, makeArrowButton("↓", KEY_DOWN, true),  14, 2);
 
             GtkWidget* term_btn = makeKeyButton(
                 "终端", "cand-nav",
                 G_CALLBACK(+[](GtkButton*, gpointer data) {
                     static_cast<KeyboardUI*>(data)->switchLayer(KeyboardLayer::TERM);
                 }),
-                this, false);
-            gtk_box_pack_start(GTK_BOX(cand_bar_), term_btn, FALSE, FALSE, 1);
+                this, true);
+            attachGridCell(bar_grid, term_btn, 16, 4);
 
             GtkWidget* hide_btn = makeKeyButton("⌄", "cand-nav",
                                                 G_CALLBACK(+[](GtkButton*, gpointer data) {
                                                     auto* self = static_cast<KeyboardUI*>(data);
                                                     self->onDbusSetVisible(false);
                                                 }),
-                                                this, false);
-            gtk_box_pack_start(GTK_BOX(cand_bar_), hide_btn, FALSE, FALSE, 1);
+                                                this, true);
+            attachGridCell(bar_grid, hide_btn, 20, 2);
+            gtk_box_pack_start(GTK_BOX(cand_bar_), bar_grid, TRUE, TRUE, 0);
         }
     }
 
@@ -1187,6 +1264,10 @@ void KeyboardUI::buildExpandedCandidates() {
             if (idx < cands.size()) {
                 GtkWidget* b = gtk_button_new_with_label(cands[idx].text.c_str());
                 gtk_widget_set_can_focus(b, FALSE);
+                if (GtkWidget* lbl = gtk_bin_get_child(GTK_BIN(b)); lbl && GTK_IS_LABEL(lbl)) {
+                    gtk_label_set_ellipsize(GTK_LABEL(lbl), PANGO_ELLIPSIZE_END);
+                    gtk_label_set_max_width_chars(GTK_LABEL(lbl), 6);
+                }
                 gtk_style_context_add_class(gtk_widget_get_style_context(b), "cand-grid-btn");
                 attachHaptic(b);
                 g_object_set_data(G_OBJECT(b), "cand-idx", GSIZE_TO_POINTER(idx));
@@ -1245,12 +1326,12 @@ void KeyboardUI::buildExpandedCandidates() {
 
 void KeyboardUI::buildCnLayer() {
     auto addLetterRow = [&](const char* letters, bool pad_sides) {
-        GtkWidget* row = gtk_box_new(GTK_ORIENTATION_HORIZONTAL, 0);
+        GtkWidget* row = makeGridRow();
+        int col = 0;
         if (pad_sides) {
-            gtk_widget_set_margin_start(row, 16);
-            gtk_widget_set_margin_end(row, 16);
+            attachGridCell(row, gtk_box_new(GTK_ORIENTATION_HORIZONTAL, 0), 0, 1);
+            col = 1;
         }
-        gtk_box_set_homogeneous(GTK_BOX(row), TRUE);
         for (const char* p = letters; *p; ++p) {
             char ch = *p;
             std::string lbl(1, ch);
@@ -1267,7 +1348,11 @@ void KeyboardUI::buildCnLayer() {
                                  self->onPinyinLetter(c);
                              }),
                              this);
-            gtk_box_pack_start(GTK_BOX(row), b, TRUE, TRUE, 0);
+            attachGridCell(row, b, col, 2);
+            col += 2;
+        }
+        if (pad_sides) {
+            attachGridCell(row, gtk_box_new(GTK_ORIENTATION_HORIZONTAL, 0), col, 1);
         }
         gtk_box_pack_start(GTK_BOX(key_area_), row, FALSE, FALSE, 0);
     };
@@ -1275,16 +1360,17 @@ void KeyboardUI::buildCnLayer() {
     addLetterRow("qwertyuiop", false);
     addLetterRow("asdfghjkl", true);
 
-    // Row 3: 分词(') + zxcvbnm + ⌫
-    GtkWidget* row3 = gtk_box_new(GTK_ORIENTATION_HORIZONTAL, 0);
+    // Row 3 (20 cols): 分词(3) + zxcvbnm(14) + ⌫(3)
+    GtkWidget* row3 = makeGridRow();
     GtkWidget* sep_btn = makeKeyButton("分词", "key-fn",
                                        G_CALLBACK(+[](GtkButton*, gpointer data) {
                                            auto* self = static_cast<KeyboardUI*>(data);
                                            self->onPinyinLetter('\'');
                                        }),
                                        this);
-    gtk_box_pack_start(GTK_BOX(row3), sep_btn, TRUE, TRUE, 0);
+    attachGridCell(row3, sep_btn, 0, 3);
 
+    int col = 3;
     for (const char* p = "zxcvbnm"; *p; ++p) {
         char ch = *p;
         GtkWidget* b = gtk_button_new_with_label(std::string(1, ch).c_str());
@@ -1300,30 +1386,31 @@ void KeyboardUI::buildCnLayer() {
                              self->onPinyinLetter(c);
                          }),
                          this);
-        gtk_box_pack_start(GTK_BOX(row3), b, TRUE, TRUE, 0);
+        attachGridCell(row3, b, col, 2);
+        col += 2;
     }
 
     GtkWidget* bs_btn = makeBackspaceButton();
-    gtk_box_pack_start(GTK_BOX(row3), bs_btn, TRUE, TRUE, 0);
+    attachGridCell(row3, bs_btn, col, 3);
     gtk_box_pack_start(GTK_BOX(key_area_), row3, FALSE, FALSE, 0);
 
-    // Row 4: 123 | 中/EN | ， | 空格(拼音) | 。 | ↵
-    GtkWidget* row4 = gtk_box_new(GTK_ORIENTATION_HORIZONTAL, 0);
+    // Row 4 (20 cols): 123(3) | 中/EN(3) | ，(2) | 空格(7) | 。(2) | ↵(3)
+    GtkWidget* row4 = makeGridRow();
     GtkWidget* sym_btn = makeKeyButton("123", "key-fn",
                                        G_CALLBACK(+[](GtkButton*, gpointer data) {
                                            static_cast<KeyboardUI*>(data)->switchLayer(KeyboardLayer::SYM_CN);
                                        }),
-                                       this, false);
+                                       this, true);
     GtkWidget* lang_btn = makeKeyButton("中/EN", "key-fn",
                                         G_CALLBACK(+[](GtkButton*, gpointer data) {
                                             static_cast<KeyboardUI*>(data)->toggleCnEn();
                                         }),
-                                        this, false);
+                                        this, true);
     GtkWidget* comma_btn = makeKeyButton("，", "key-char",
                                          G_CALLBACK(+[](GtkButton*, gpointer data) {
                                              static_cast<KeyboardUI*>(data)->onPunctPressed("，");
                                          }),
-                                         this, false);
+                                         this, true);
     GtkWidget* space_btn = makeKeyButton("搜狗拼音", "key-space",
                                          G_CALLBACK(+[](GtkButton*, gpointer data) {
                                              static_cast<KeyboardUI*>(data)->onSpacePressed();
@@ -1333,25 +1420,19 @@ void KeyboardUI::buildCnLayer() {
                                        G_CALLBACK(+[](GtkButton*, gpointer data) {
                                            static_cast<KeyboardUI*>(data)->onPunctPressed("。");
                                        }),
-                                       this, false);
+                                       this, true);
     GtkWidget* enter_btn = makeKeyButton("↵", "key-enter",
                                          G_CALLBACK(+[](GtkButton*, gpointer data) {
                                              static_cast<KeyboardUI*>(data)->onEnterPressed();
                                          }),
-                                         this, false);
+                                         this, true);
 
-    gtk_widget_set_size_request(sym_btn, 52, -1);
-    gtk_widget_set_size_request(lang_btn, 62, -1);
-    gtk_widget_set_size_request(comma_btn, 40, -1);
-    gtk_widget_set_size_request(dot_btn, 40, -1);
-    gtk_widget_set_size_request(enter_btn, 64, -1);
-
-    gtk_box_pack_start(GTK_BOX(row4), sym_btn, FALSE, FALSE, 0);
-    gtk_box_pack_start(GTK_BOX(row4), lang_btn, FALSE, FALSE, 0);
-    gtk_box_pack_start(GTK_BOX(row4), comma_btn, FALSE, FALSE, 0);
-    gtk_box_pack_start(GTK_BOX(row4), space_btn, TRUE, TRUE, 0);
-    gtk_box_pack_start(GTK_BOX(row4), dot_btn, FALSE, FALSE, 0);
-    gtk_box_pack_start(GTK_BOX(row4), enter_btn, FALSE, FALSE, 0);
+    attachGridCell(row4, sym_btn,   0, 3);
+    attachGridCell(row4, lang_btn,  3, 3);
+    attachGridCell(row4, comma_btn, 6, 2);
+    attachGridCell(row4, space_btn, 8, 7);
+    attachGridCell(row4, dot_btn,   15, 2);
+    attachGridCell(row4, enter_btn, 17, 3);
     gtk_box_pack_start(GTK_BOX(key_area_), row4, FALSE, FALSE, 0);
 }
 
@@ -1360,18 +1441,22 @@ void KeyboardUI::buildEnLayer() {
     bool upper = shift_once_ || caps_lock_;
 
     auto addTwrpRow = [&](const char* letters, const char* hints, bool pad_sides) {
-        GtkWidget* row = gtk_box_new(GTK_ORIENTATION_HORIZONTAL, 0);
+        GtkWidget* row = makeGridRow();
+        int col = 0;
         if (pad_sides) {
-            gtk_widget_set_margin_start(row, 14);
-            gtk_widget_set_margin_end(row, 14);
+            attachGridCell(row, gtk_box_new(GTK_ORIENTATION_HORIZONTAL, 0), 0, 1);
+            col = 1;
         }
-        gtk_box_set_homogeneous(GTK_BOX(row), TRUE);
         for (size_t i = 0; letters[i] != '\0'; ++i) {
             char ch = upper ? static_cast<char>(std::toupper(static_cast<unsigned char>(letters[i])))
                             : letters[i];
             char sec = (hints && hints[i] != '\0') ? hints[i] : '\0';
             GtkWidget* b = makeTwrpDualKey(ch, sec, true);
-            gtk_box_pack_start(GTK_BOX(row), b, TRUE, TRUE, 0);
+            attachGridCell(row, b, col, 2);
+            col += 2;
+        }
+        if (pad_sides) {
+            attachGridCell(row, gtk_box_new(GTK_ORIENTATION_HORIZONTAL, 0), col, 1);
         }
         gtk_box_pack_start(GTK_BOX(key_area_), row, FALSE, FALSE, 0);
     };
@@ -1381,8 +1466,8 @@ void KeyboardUI::buildEnLayer() {
     // Row 2: a@ s# d$ f% g& h- j+ k( l)
     addTwrpRow("asdfghjkl", "@#$%&-+()", true);
 
-    // Row 3: Shift + z_ x/ c\ v: b; n' m" + Backspace
-    GtkWidget* row3 = gtk_box_new(GTK_ORIENTATION_HORIZONTAL, 0);
+    // Row 3 (20 cols): Shift(3) + z_ x/ c\ v: b; n' m"(14) + Backspace(3)
+    GtkWidget* row3 = makeGridRow();
     std::string shift_lbl = caps_lock_ ? "⇪" : "⇧";
     std::string shift_css = (shift_once_ || caps_lock_) ? "twrp-fn-active" : "twrp-fn";
     GtkWidget* shift_btn = makeKeyButton(shift_lbl, shift_css,
@@ -1400,71 +1485,59 @@ void KeyboardUI::buildEnLayer() {
                                              self->rebuildTopBar();
                                              self->rebuildKeyArea();
                                          }),
-                                         this, false);
-    gtk_widget_set_size_request(shift_btn, 58, -1);
-    gtk_box_pack_start(GTK_BOX(row3), shift_btn, FALSE, FALSE, 0);
+                                         this, true);
+    attachGridCell(row3, shift_btn, 0, 3);
 
     const char* row3_letters = "zxcvbnm";
     const char* row3_hints   = "_/\\:;'\"";
-    GtkWidget* mid_box = gtk_box_new(GTK_ORIENTATION_HORIZONTAL, 0);
-    gtk_box_set_homogeneous(GTK_BOX(mid_box), TRUE);
+    int col = 3;
     for (size_t i = 0; row3_letters[i] != '\0'; ++i) {
         char ch = upper ? static_cast<char>(std::toupper(static_cast<unsigned char>(row3_letters[i])))
                         : row3_letters[i];
         GtkWidget* b = makeTwrpDualKey(ch, row3_hints[i], true);
-        gtk_box_pack_start(GTK_BOX(mid_box), b, TRUE, TRUE, 0);
+        attachGridCell(row3, b, col, 2);
+        col += 2;
     }
-    gtk_box_pack_start(GTK_BOX(row3), mid_box, TRUE, TRUE, 0);
 
     GtkWidget* bs_btn = makeBackspaceButton("twrp-fn");
-    gtk_widget_set_hexpand(bs_btn, FALSE);
-    gtk_widget_set_size_request(bs_btn, 58, -1);
-    gtk_box_pack_start(GTK_BOX(row3), bs_btn, FALSE, FALSE, 0);
+    attachGridCell(row3, bs_btn, col, 3);
     gtk_box_pack_start(GTK_BOX(key_area_), row3, FALSE, FALSE, 0);
 
-    // Row 4 (TWRP Vim/Emacs bottom row): ?123 | EN/中 | :; | SPACE | /? | ,! | .- | ↵
-    GtkWidget* row4 = gtk_box_new(GTK_ORIENTATION_HORIZONTAL, 0);
+    // Row 4 (24 cols): ?123(3) | EN/中(3) | :;(2) | SPACE(6) | /?(2) | ,!(2) | .-(2) | ↵(4)
+    GtkWidget* row4 = makeGridRow();
     GtkWidget* sym_btn = makeKeyButton("?123", "twrp-fn",
                                        G_CALLBACK(+[](GtkButton*, gpointer data) {
                                            static_cast<KeyboardUI*>(data)->switchLayer(KeyboardLayer::SYM_EN);
                                        }),
-                                       this, false);
+                                       this, true);
     GtkWidget* lang_btn = makeKeyButton("EN/中", "twrp-fn",
                                         G_CALLBACK(+[](GtkButton*, gpointer data) {
                                             static_cast<KeyboardUI*>(data)->toggleCnEn();
                                         }),
-                                        this, false);
-    GtkWidget* colon_btn = makeTwrpDualKey(':', ';', false);
+                                        this, true);
+    GtkWidget* colon_btn = makeTwrpDualKey(':', ';', true);
     GtkWidget* space_btn = makeKeyButton("SPACE", "twrp-space",
                                          G_CALLBACK(+[](GtkButton*, gpointer data) {
                                              static_cast<KeyboardUI*>(data)->onSpacePressed();
                                          }),
                                          this, true);
-    GtkWidget* slash_btn = makeTwrpDualKey('/', '?', false);
-    GtkWidget* comma_btn = makeTwrpDualKey(',', '!', false);
-    GtkWidget* dot_btn = makeTwrpDualKey('.', '-', false);
+    GtkWidget* slash_btn = makeTwrpDualKey('/', '?', true);
+    GtkWidget* comma_btn = makeTwrpDualKey(',', '!', true);
+    GtkWidget* dot_btn = makeTwrpDualKey('.', '-', true);
     GtkWidget* enter_btn = makeKeyButton("↵", "twrp-enter",
                                          G_CALLBACK(+[](GtkButton*, gpointer data) {
                                              static_cast<KeyboardUI*>(data)->onEnterPressed();
                                          }),
-                                         this, false);
+                                         this, true);
 
-    gtk_widget_set_size_request(sym_btn, 46, -1);
-    gtk_widget_set_size_request(lang_btn, 48, -1);
-    gtk_widget_set_size_request(colon_btn, 42, -1);
-    gtk_widget_set_size_request(slash_btn, 40, -1);
-    gtk_widget_set_size_request(comma_btn, 38, -1);
-    gtk_widget_set_size_request(dot_btn, 38, -1);
-    gtk_widget_set_size_request(enter_btn, 56, -1);
-
-    gtk_box_pack_start(GTK_BOX(row4), sym_btn, FALSE, FALSE, 0);
-    gtk_box_pack_start(GTK_BOX(row4), lang_btn, FALSE, FALSE, 0);
-    gtk_box_pack_start(GTK_BOX(row4), colon_btn, FALSE, FALSE, 0);
-    gtk_box_pack_start(GTK_BOX(row4), space_btn, TRUE, TRUE, 0);
-    gtk_box_pack_start(GTK_BOX(row4), slash_btn, FALSE, FALSE, 0);
-    gtk_box_pack_start(GTK_BOX(row4), comma_btn, FALSE, FALSE, 0);
-    gtk_box_pack_start(GTK_BOX(row4), dot_btn, FALSE, FALSE, 0);
-    gtk_box_pack_start(GTK_BOX(row4), enter_btn, FALSE, FALSE, 0);
+    attachGridCell(row4, sym_btn,   0, 3);
+    attachGridCell(row4, lang_btn,  3, 3);
+    attachGridCell(row4, colon_btn, 6, 2);
+    attachGridCell(row4, space_btn, 8, 6);
+    attachGridCell(row4, slash_btn, 14, 2);
+    attachGridCell(row4, comma_btn, 16, 2);
+    attachGridCell(row4, dot_btn,   18, 2);
+    attachGridCell(row4, enter_btn, 20, 4);
     gtk_box_pack_start(GTK_BOX(key_area_), row4, FALSE, FALSE, 0);
 }
 
@@ -1530,13 +1603,13 @@ void KeyboardUI::buildSymLayer(bool cn_punct) {
         addDualSymRow("~!$%&({_|", "`@#^*)}+;", true);
     }
 
-    GtkWidget* row4 = gtk_box_new(GTK_ORIENTATION_HORIZONTAL, 0);
+    GtkWidget* row4 = makeGridRow();
     GtkWidget* back_btn = makeKeyButton(cn_mode_ ? "拼音" : "ABC", fn_css,
                                         G_CALLBACK(+[](GtkButton*, gpointer data) {
                                             auto* self = static_cast<KeyboardUI*>(data);
                                             self->switchLayer(self->cn_mode_ ? KeyboardLayer::CN : KeyboardLayer::EN);
                                         }),
-                                        this, false);
+                                        this, true);
     GtkWidget* more_btn = makeKeyButton(cn_punct ? "英符" : "中符", fn_css,
                                         G_CALLBACK(+[](GtkButton*, gpointer data) {
                                             auto* self = static_cast<KeyboardUI*>(data);
@@ -1544,7 +1617,7 @@ void KeyboardUI::buildSymLayer(bool cn_punct) {
                                                                   ? KeyboardLayer::SYM_EN
                                                                   : KeyboardLayer::SYM_CN);
                                         }),
-                                        this, false);
+                                        this, true);
     GtkWidget* space_btn = makeKeyButton(twrp ? "SPACE" : "空格", space_css,
                                          G_CALLBACK(+[](GtkButton*, gpointer data) {
                                              static_cast<KeyboardUI*>(data)->onSpacePressed();
@@ -1554,35 +1627,33 @@ void KeyboardUI::buildSymLayer(bool cn_punct) {
                                          G_CALLBACK(+[](GtkButton*, gpointer data) {
                                              static_cast<KeyboardUI*>(data)->onEnterPressed();
                                          }),
-                                         this, false);
+                                         this, true);
 
-    gtk_widget_set_size_request(back_btn, 54, -1);
-    gtk_widget_set_size_request(more_btn, 52, -1);
-    gtk_widget_set_size_request(enter_btn, 62, -1);
-
-    gtk_box_pack_start(GTK_BOX(row4), back_btn, FALSE, FALSE, 0);
-    gtk_box_pack_start(GTK_BOX(row4), more_btn, FALSE, FALSE, 0);
     if (twrp) {
-        GtkWidget* colon_btn = makeTwrpDualKey(':', ';', false);
-        GtkWidget* lt_btn    = makeTwrpDualKey('<', '>', false);
-        GtkWidget* slash_btn = makeTwrpDualKey('/', '\\', false);
-        gtk_widget_set_size_request(colon_btn, 42, -1);
-        gtk_widget_set_size_request(lt_btn, 40, -1);
-        gtk_widget_set_size_request(slash_btn, 40, -1);
-        gtk_box_pack_start(GTK_BOX(row4), colon_btn, FALSE, FALSE, 0);
-        gtk_box_pack_start(GTK_BOX(row4), space_btn, TRUE, TRUE, 0);
-        gtk_box_pack_start(GTK_BOX(row4), lt_btn, FALSE, FALSE, 0);
-        gtk_box_pack_start(GTK_BOX(row4), slash_btn, FALSE, FALSE, 0);
+        // 24 cols: ABC(3) | 中符(3) | :;(2) | SPACE(8) | <>(2) | /\(2) | ↵(4)
+        GtkWidget* colon_btn = makeTwrpDualKey(':', ';', true);
+        GtkWidget* lt_btn    = makeTwrpDualKey('<', '>', true);
+        GtkWidget* slash_btn = makeTwrpDualKey('/', '\\', true);
+        attachGridCell(row4, back_btn,  0, 3);
+        attachGridCell(row4, more_btn,  3, 3);
+        attachGridCell(row4, colon_btn, 6, 2);
+        attachGridCell(row4, space_btn, 8, 8);
+        attachGridCell(row4, lt_btn,    16, 2);
+        attachGridCell(row4, slash_btn, 18, 2);
+        attachGridCell(row4, enter_btn, 20, 4);
     } else {
-        gtk_box_pack_start(GTK_BOX(row4), space_btn, TRUE, TRUE, 0);
+        // 20 cols: 拼音(3) | 英符(3) | 空格(10) | ↵(4)
+        attachGridCell(row4, back_btn,  0, 3);
+        attachGridCell(row4, more_btn,  3, 3);
+        attachGridCell(row4, space_btn, 6, 10);
+        attachGridCell(row4, enter_btn, 16, 4);
     }
-    gtk_box_pack_start(GTK_BOX(row4), enter_btn, FALSE, FALSE, 0);
     gtk_box_pack_start(GTK_BOX(key_area_), row4, FALSE, FALSE, 0);
 }
 
 void KeyboardUI::buildTermLayer() {
     auto addRawKey = [&](GtkWidget* row, const std::string& label, uint32_t keycode,
-                         uint32_t fixed_mods, const std::string& css = "key-fn") {
+                         uint32_t fixed_mods, const std::string& css = "term-fn") {
         GtkWidget* b = gtk_button_new_with_label(label.c_str());
         gtk_widget_set_can_focus(b, FALSE);
         gtk_style_context_add_class(gtk_widget_get_style_context(b), css.c_str());
@@ -1606,7 +1677,7 @@ void KeyboardUI::buildTermLayer() {
     addRawKey(r1, "Esc", KEY_ESC, MOD_NONE);
     addRawKey(r1, "Tab", KEY_TAB, MOD_NONE);
 
-    GtkWidget* ctrl_btn = makeKeyButton("Ctrl", ctrl_sticky_ ? "key-fn-active" : "key-fn",
+    GtkWidget* ctrl_btn = makeKeyButton("Ctrl", ctrl_sticky_ ? "term-fn-active" : "term-fn",
                                         G_CALLBACK(+[](GtkButton*, gpointer data) {
                                             auto* self = static_cast<KeyboardUI*>(data);
                                             self->ctrl_sticky_ = !self->ctrl_sticky_;
@@ -1616,7 +1687,7 @@ void KeyboardUI::buildTermLayer() {
                                         this);
     gtk_box_pack_start(GTK_BOX(r1), ctrl_btn, TRUE, TRUE, 0);
 
-    GtkWidget* alt_btn = makeKeyButton("Alt", alt_sticky_ ? "key-fn-active" : "key-fn",
+    GtkWidget* alt_btn = makeKeyButton("Alt", alt_sticky_ ? "term-fn-active" : "term-fn",
                                        G_CALLBACK(+[](GtkButton*, gpointer data) {
                                            auto* self = static_cast<KeyboardUI*>(data);
                                            self->alt_sticky_ = !self->alt_sticky_;
@@ -1669,22 +1740,22 @@ void KeyboardUI::buildTermLayer() {
     gtk_box_pack_start(GTK_BOX(r3), bs, TRUE, TRUE, 0);
     gtk_box_pack_start(GTK_BOX(key_area_), r3, FALSE, FALSE, 0);
 
-    // Row 4: 拼音 | ABC | Space | ↵
-    GtkWidget* r4 = gtk_box_new(GTK_ORIENTATION_HORIZONTAL, 0);
+    // Row 4 (20 cols): 拼音(4) | ABC(4) | Space(8) | ↵(4)
+    GtkWidget* r4 = makeGridRow();
     GtkWidget* back = makeKeyButton("拼音", "key-fn",
                                     G_CALLBACK(+[](GtkButton*, gpointer data) {
                                         auto* self = static_cast<KeyboardUI*>(data);
                                         self->cn_mode_ = true;
                                         self->switchLayer(KeyboardLayer::CN);
                                     }),
-                                    this, false);
+                                    this, true);
     GtkWidget* en = makeKeyButton("ABC", "key-fn",
                                   G_CALLBACK(+[](GtkButton*, gpointer data) {
                                       auto* self = static_cast<KeyboardUI*>(data);
                                       self->cn_mode_ = false;
                                       self->switchLayer(KeyboardLayer::EN);
                                   }),
-                                  this, false);
+                                  this, true);
     GtkWidget* sp = makeKeyButton("Space", "key-space",
                                   G_CALLBACK(+[](GtkButton*, gpointer data) {
                                       static_cast<KeyboardUI*>(data)->onSpacePressed();
@@ -1694,16 +1765,12 @@ void KeyboardUI::buildTermLayer() {
                                    G_CALLBACK(+[](GtkButton*, gpointer data) {
                                        static_cast<KeyboardUI*>(data)->onEnterPressed();
                                    }),
-                                   this, false);
+                                   this, true);
 
-    gtk_widget_set_size_request(back, 64, -1);
-    gtk_widget_set_size_request(en, 64, -1);
-    gtk_widget_set_size_request(ent, 68, -1);
-
-    gtk_box_pack_start(GTK_BOX(r4), back, FALSE, FALSE, 0);
-    gtk_box_pack_start(GTK_BOX(r4), en, FALSE, FALSE, 0);
-    gtk_box_pack_start(GTK_BOX(r4), sp, TRUE, TRUE, 0);
-    gtk_box_pack_start(GTK_BOX(r4), ent, FALSE, FALSE, 0);
+    attachGridCell(r4, back, 0, 4);
+    attachGridCell(r4, en,   4, 4);
+    attachGridCell(r4, sp,   8, 8);
+    attachGridCell(r4, ent,  16, 4);
     gtk_box_pack_start(GTK_BOX(key_area_), r4, FALSE, FALSE, 0);
 }
 
