@@ -516,10 +516,10 @@ void KeyboardUI::buildUi() {
     gtk_window_set_default_size(GTK_WINDOW(window_), 1, kTotalOskHeight);
     gtk_widget_set_size_request(window_, -1, kTotalOskHeight);
 
-    // Configure Wayland wlr-layer-shell for Phosh with FIXED exclusive zone
-    // (prevents Phosh/Terminator from resizing & flashing while typing)
+    // Configure Wayland wlr-layer-shell for Phosh (LAYER_TOP so Phosh's bottom
+    // home-bar exclusive zone stays below the OSK for home/app-switch gestures)
     gtk_layer_init_for_window(GTK_WINDOW(window_));
-    gtk_layer_set_layer(GTK_WINDOW(window_), GTK_LAYER_SHELL_LAYER_OVERLAY);
+    gtk_layer_set_layer(GTK_WINDOW(window_), GTK_LAYER_SHELL_LAYER_TOP);
     gtk_layer_set_namespace(GTK_WINDOW(window_), "osk");
     gtk_layer_set_anchor(GTK_WINDOW(window_), GTK_LAYER_SHELL_EDGE_BOTTOM, TRUE);
     gtk_layer_set_anchor(GTK_WINDOW(window_), GTK_LAYER_SHELL_EDGE_LEFT, TRUE);
