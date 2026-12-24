@@ -37,3 +37,10 @@ sogou-phosh-ime --test nihaoshijie
 ```
 
 词库存放目录：`~/.local/share/sogou-phosh-ime/scel/`（直接把 `.scel` 文件放进去也可以，运行 `pkill -USR1 -x sogou-phosh-ime` 或重启键盘即可生效）。
+
+## 协议实现说明与已知修复
+
+- **修复终端/Vim 输入后光标消失问题（`zwp_input_method_v2` 空 preedit）**：
+  - 在 `wlroots` / `phoc` + GTK3/GTK4 + VTE 环境下，若在 `commit` 前调用 `zwp_input_method_v2_set_preedit_string(im, "", 0, 0)`，合成器会向下游发送非空的 `preedit_string("", 0, 0)`，导致 GTK 触发 `preedit-start` 且永不触发 `preedit-end`，从而使 VTE 终端（`phosh-terminal`、`kgx`、`terminator` 等）以及其中的 Vim 一直隐藏光标。
+  - 正确做法是在 `commitText()` 与 `clearPreedit()` 时**不调用** `set_preedit_string`，直接提交 `zwp_input_method_v2_commit()`（由合成器将 preedit 重置为 `NULL`，使 GTK 正常发出 `preedit-end` 或不进入 preedit 状态）。
+
