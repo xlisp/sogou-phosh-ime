@@ -301,6 +301,10 @@ bool WaylandBridge::setupVirtualKeyboardKeymap() {
 
 void WaylandBridge::setPreedit(const std::string& text) {
     if (!im_ || !im_active_) return;
+    if (text.empty()) {
+        clearPreedit();
+        return;
+    }
     if (text == last_sent_preedit_) return;
     last_sent_preedit_ = text;
     int32_t len = static_cast<int32_t>(text.size());
@@ -316,7 +320,9 @@ void WaylandBridge::clearPreedit() {
     }
     if (last_sent_preedit_.empty()) return;
     last_sent_preedit_.clear();
-    zwp_input_method_v2_set_preedit_string(im_, "", 0, 0);
+    // Omit set_preedit_string before commit so wlroots/phoc leaves pending
+    // preedit as NULL and GTK emits preedit-end (passing "" keeps preedit
+    // active in GTK/VTE and hides the terminal cursor).
     zwp_input_method_v2_commit(im_, im_serial_);
     wl_display_flush(display_);
 }
@@ -326,7 +332,8 @@ void WaylandBridge::commitText(const std::string& utf8_text) {
 
     if (im_ && im_active_) {
         last_sent_preedit_.clear();
-        zwp_input_method_v2_set_preedit_string(im_, "", 0, 0);
+        // Omit set_preedit_string before commit: any active preedit is cleared
+        // cleanly (preedit-end), and normal commits never enter preedit mode.
         zwp_input_method_v2_commit_string(im_, utf8_text.c_str());
         zwp_input_method_v2_commit(im_, im_serial_);
         wl_display_flush(display_);
